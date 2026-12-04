@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ນົມສົດພູພຽງ - Phouphieng Fresh Dairy</title>
+    <!-- ໂຫຼດ Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- ໂຫຼດຟອນພາສາລາວ Noto Sans Lao ແລະ Noto Serif Lao -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700;800&family=Noto+Serif+Lao:wght@600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Lao"', 'sans-serif'],
+                        serif: ['"Noto Serif Lao"', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FDFBF7',
+                        pasture: '#2D6A4F',
+                        pastureLight: '#D8F3DC',
+                        skyDairy: '#0077B6',
+                        skyLight: '#CAF0F8',
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #1E293B;
+            overflow-x: hidden;
+        }
+        /* ເອັບເຟັກເງົາ ແລະ ຄວາມນຸ້ມນວນຂອງບັນຈຸພັນ */
+        .packaging-shadow {
+            filter: drop-shadow(0 20px 25px rgba(0, 0, 0, 0.12));
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .packaging-container:hover .packaging-shadow {
+            transform: scale(1.03) rotate(-1deg);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94A3B8;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-200 selection:text-sky-900">
+
+    <!-- ແຖບເມນູດ້ານເທິງ (Navbar) -->
+    <nav class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- ໂລໂກ້ແບຣນ -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-emerald-600 flex items-center justify-center text-white shadow-md">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M8 2h8l2 5v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V7l2-5z"/>
+                            <path d="M6 7h12"/>
+                            <path d="M12 11c-1.5 2-2.5 3.5-2.5 5a2.5 2.5 0 0 0 5 0c0-1.5-1-3-2.5-5z" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl text-slate-800 tracking-tight block leading-none">ນົມສົດພູພຽງ</span>
+                        <span class="text-xs text-emerald-700 font-medium tracking-wider">PHOUPHIENG FRESH DAIRY</span>
+                    </div>
+                </div>
+
+                <!-- ລິ້ງເມນູ (Desktop) -->
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#customizer" class="hover:text-sky-600 transition">ເລືອກລົດຊາດ & ຂະໜາດ</a>
+                    <a href="#story" class="hover:text-sky-600 transition">ເລື່ອງລາວຂອງເຮົາ</a>
+                    <a href="#quality" class="hover:text-sky-600 transition">ມາດຕະຖານຟາມ</a>
+                </div>
+
+                <!-- ປຸ່ມກະຕ່າສິນຄ້າ -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()" class="relative inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-full text-sm font-medium transition shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        <span class="hidden sm:inline">ກະຕ່າສິນຄ້າ</span>
+                        <span id="cart-badge" class="bg-sky-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ສ່ວນຫົວຂໍ້ຫຼັກ (Hero Section) -->
+    <header class="relative overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24 bg-gradient-to-b from-sky-50/80 via-cream to-cream">
+        <!-- ລວດລາຍພື້ນຫຼັງ -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-emerald-100/50 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 w-80 h-80 rounded-full bg-sky-100/60 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100/80 text-emerald-800 text-xs font-semibold mb-6 border border-emerald-200">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    ນ້ຳນົມງົວສົດແທ້ 100% ຈາກຟາມພູພຽງບໍລິເວນ
+                </div>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight mb-6">
+                    ຄວາມສົດໃໝ່ຈາກທຳມະຊາດ <br class="hidden sm:inline" />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-emerald-600">ສົ່ງຕົງເຖິງມືທ່ານທຸກເຊົ້າ</span>
+                </h1>
+                <p class="text-base sm:text-lg text-slate-600 mb-8 leading-relaxed">
+                    ຄັດສັນນ້ຳນົມງົວຄຸນນະພາບສູງ ຜ່ານຂະບວນການພາສເຈີໄຣສ໌ (Pasteurized) ທີ່ທັນສະໄໝ ເພື່ອຮັກສາຄຸນຄ່າທາງໂພຊະນາການ, ແຄລຊຽມ ແລະ ລົດຊາດຫອມມັນຕາມທຳມະຊາດ.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="#customizer" class="px-7 py-3.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white font-semibold shadow-lg shadow-sky-600/25 transition transform hover:-translate-y-0.5">
+                        ທົດລອງອອກແບບ & ສັ່ງຊື້ສິນຄ້າ
+                    </a>
+                    <a href="#story" class="px-7 py-3.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 font-semibold border border-slate-200 shadow-sm transition">
+                        ຮູ້ຈັກກັບຟາມຂອງເຮົາ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ສ່ວນສະແດງບັນຈຸພັນ & ປັບແຕ່ງສິນຄ້າ (Interactive Product & Packaging Showcase) -->
+    <section id="customizer" class="py-12 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                
+                <!-- ດ້ານຊ້າຍ: ພື້ນທີ່ສະແດງບັນຈຸພັນສິນຄ້າແບບ Interactive (Visual Mockup Stage) -->
+                <div id="stage-bg" class="lg:col-span-6 p-8 sm:p-12 flex flex-col items-center justify-between relative transition-colors duration-500 bg-gradient-to-br from-sky-50 to-blue-100/60 min-h-[520px]">
+                    
+                    <!-- ປ້າຍບອກລາຍລະອຽດບັນຈຸພັນ -->
+                    <div class="w-full flex justify-between items-center z-10">
+                        <span id="badge-packaging-type" class="px-3.5 py-1 rounded-full bg-white/90 backdrop-blur text-xs font-bold text-slate-700 shadow-sm">
+                            ກ່ອງເຈ້ຍຮັກໂລກ (Eco Carton)
+                        </span>
+                        <span class="px-3.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-sm">
+                            ສົດໃໝ່ 100%
+                        </span>
+                    </div>
+
+                    <!-- ຮູບພາບ SVG ບັນຈຸພັນທີ່ປ່ຽນແປງຕາມການເລືອກ -->
+                    <div class="packaging-container my-6 flex items-center justify-center w-full h-80 relative z-10 animate-float">
+                        <div id="packaging-svg-wrapper" class="packaging-shadow flex items-center justify-center">
+                            <!-- SVG ຈະຖືກສ້າງໂດຍ JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- ຄຳອະທິບາຍຈຸດເດັ່ນຂອງບັນຈຸພັນ -->
+                    <div class="w-full bg-white/80 backdrop-blur-md rounded-2xl p-4 border border-white/60 text-center z-10">
+                        <p id="packaging-note" class="text-xs sm:text-sm text-slate-700 font-medium">
+                            ບັນຈຸພັນກ່ອງເຈ້ຍ 6 ຊັ້ນ ປ້ອງກັນແສງ UV ຊ່ວຍຮັກສາຄວາມສົດ ແລະ ວິຕາມິນໄດ້ຢ່າງຄົບຖ້ວນ
+                        </p>
+                    </div>
+                </div>
+
+                <!-- ດ້ານຂວາ: ແຜງຄວບຄຸມການເລືອກລົດຊາດ, ຂະໜາດ ແລະ ຂໍ້ມູນໂພຊະນາການ -->
+                <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between">
+                    <div>
+                        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                            <h2 id="product-title" class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">
+                                ນົມສົດພູພຽງ ລົດຈືດ (Original)
+                            </h2>
+                            <span id="product-price" class="text-2xl sm:text-3xl font-extrabold text-sky-600">
+                                8,000 ກີບ
+                            </span>
+                        </div>
+                        <p id="product-desc" class="text-sm text-slate-500 mb-6 leading-relaxed">
+                            ນ້ຳນົມງົວສົດແທ້ 100% ບໍ່ປຸງແຕ່ງລົດຊາດ ຫອມມັນເຂັ້ມຂຸ້ນ ອຸດົມໄປດ້ວຍແຄລຊຽມ ແລະ ໂປຣຕີນທຳມະຊາດ ເໝາະສຳລັບທຸກເພດທຸກໄວ.
+                        </p>
+
+                        <!-- 1. ເລືອກລົດຊາດ (Flavor Selector) -->
+                        <div class="mb-6">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                                1. ເລືອກລົດຊາດ (Select Flavor)
+                            </label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="flavor-buttons">
+                                <!-- ປຸ່ມລົດຊາດຈະຖືກສ້າງດ້ວຍ JS -->
+                            </div>
+                        </div>
+
+                        <!-- 2. ເລືອກຂະໜາດບັນຈຸພັນ (Packaging & Size Selector) -->
+                        <div class="mb-6">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                                2. ເລືອກຂະໜາດ ແລະ ຮູບແບບບັນຈຸພັນ
+                            </label>
+                            <div class="grid grid-cols-3 gap-3" id="size-buttons">
+                                <!-- ປຸ່ມຂະໜາດຈະຖືກສ້າງດ້ວຍ JS -->
+                            </div>
+                        </div>
+
+                        <!-- 3. ຕາຕະລາງຂໍ້ມູນໂພຊະນາການ (Nutrition Facts) -->
+                        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 mb-6">
+                            <div class="flex justify-between items-center border-b border-slate-200 pb-2.5 mb-3">
+                                <span class="text-sm font-bold text-slate-800">ຂໍ້ມູນໂພຊະນາການ (Nutrition Facts)</span>
+                                <span id="nutrition-serving" class="text-xs font-semibold text-slate-500">ຕໍ່ 1 ໜ່ວຍບໍລິໂພກ (200ml)</span>
+                            </div>
+                            <div class="grid grid-cols-4 gap-2 text-center">
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-100">
+                                    <span class="block text-xs text-slate-400 mb-0.5">ພະລັງງານ</span>
+                                    <span id="nut-cal" class="font-bold text-slate-800 text-sm sm:text-base">130 kcal</span>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-100">
+                                    <span class="block text-xs text-slate-400 mb-0.5">ໂປຣຕີນ</span>
+                                    <span id="nut-pro" class="font-bold text-emerald-700 text-sm sm:text-base">7g</span>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-100">
+                                    <span class="block text-xs text-slate-400 mb-0.5">ແຄລຊຽມ</span>
+                                    <span id="nut-calci" class="font-bold text-sky-600 text-sm sm:text-base">25%</span>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border border-slate-100">
+                                    <span class="block text-xs text-slate-400 mb-0.5">ນ້ຳຕານ</span>
+                                    <span id="nut-sugar" class="font-bold text-slate-800 text-sm sm:text-base">9g</span>
+                                </div>
+                            </div>
+                            <p id="ingredients-text" class="text-xs text-slate-500 mt-3">
+                                <strong class="text-slate-700">ສ່ວນປະກອບສຳຄັນ:</strong> ນ້ຳນົມງົວສົດແທ້ 100%
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- ປຸ່ມເພີ່ມໃສ່ກະຕ່າ (Add to Cart Actions) -->
+                    <div class="flex items-center gap-3 pt-2">
+                        <div class="flex items-center border border-slate-300 rounded-full bg-white px-2 py-1">
+                            <button onclick="changeQty(-1)" class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold transition">-</button>
+                            <span id="qty-display" class="w-10 text-center font-bold text-slate-800">1</span>
+                            <button onclick="changeQty(1)" class="w-9 h-9 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-600 font-bold transition">+</button>
+                        </div>
+                        <button onclick="addToCart()" class="flex-1 bg-gradient-to-r from-sky-600 to-emerald-600 hover:from-sky-700 hover:to-emerald-700 text-white font-bold py-3.5 px-6 rounded-full shadow-lg shadow-sky-600/20 transition transform active:scale-95 flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span>ເພີ່ມໃສ່ກະຕ່າສິນຄ້າ</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ສ່ວນເລື່ອງລາວ ແລະ ຄຸນຄ່າຂອງແບຣນ (Brand Story & Identity) -->
+    <section id="story" class="py-16 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-emerald-600 font-bold text-xs uppercase tracking-widest">ແນວຄວາມຄິດການອອກແບບແບຣນ</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-4">
+                    ເອກະລັກຂອງ "ນົມສົດພູພຽງ"
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    ພວກເຮົາອອກແບບທັງຄຸນນະພາບນ້ຳນົມ ແລະ ບັນຈຸພັນໃຫ້ສະທ້ອນເຖິງຄວາມບໍລິສຸດຂອງທຳມະຊາດລາວ ພ້ອມຄວາມທັນສະໄໝທີ່ເປັນມິດກັບສິ່ງແວດລ້ອມ.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- ຈຸດເດັ່ນ 1 -->
+                <div class="p-7 rounded-3xl bg-cream border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">ນ້ຳນົມງົວສົດແທ້ 100%</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        ບໍ່ໃຊ້ນົມຜົງປະສົມ ລີດສົດໆທຸກເຊົ້າຈາກແມ່ງົວສາຍພັນດີທີ່ລ້ຽງດ້ວຍຫຍ້າທຳມະຊາດໃນເຂດອາກາດເຢັນສະບາຍ ປາສະຈາກສານເລັ່ງ.
+                    </p>
+                </div>
+
+                <!-- ຈຸດເດັ່ນ 2 -->
+                <div class="p-7 rounded-3xl bg-cream border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">ບັນຈຸພັນ Eco-Friendly</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        ອອກແບບດ້ວຍໂທນສີສະອາດຕາ ແຍກສີຕາມລົດຊາດຢ່າງຊັດເຈນ ໃຊ້ກ່ອງເຈ້ຍ FSC ແລະ ຂວດ PET ທີ່ສາມາດນຳກັບມາຣີໄຊເຄິນໄດ້ 100%.
+                    </p>
+                </div>
+
+                <!-- ຈຸດເດັ່ນ 3 -->
+                <div class="p-7 rounded-3xl bg-cream border border-slate-100 hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-900 mb-2">ມາດຕະຖານຄວາມປອດໄພ</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        ຜ່ານການກວດສອບຄຸນນະພາບທຸກຂັ້ນຕອນ ຄວບຄຸມອຸນຫະພູມຄວາມເຢັນ 4°C ຕັ້ງແຕ່ໂຮງງານຈົນເຖິງຮ້ານຄ້າ ແລະ ມືຜູ້ບໍລິໂພກ.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ສ່ວນມາດຕະຖານຟາມ (Farm to Table Process) -->
+    <section id="quality" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-r from-emerald-800 to-teal-900 rounded-3xl p-8 sm:p-12 text-white shadow-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-white/15 text-emerald-200 text-xs font-semibold">FARM TO TABLE</span>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold mt-3 mb-4">
+                        ຈາກທົ່ງຫຍ້າຂຽວຂະຈີ ສູ່ຈອກນົມຂອງຄອບຄົວທ່ານ
+                    </h2>
+                    <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed mb-6">
+                        ທຸກໆຢົດຂອງ "ນົມສົດພູພຽງ" ແມ່ນການສະໜັບສະໜູນກະສິກອນລ້ຽງງົວນົມໃນທ້ອງຖິ່ນ ພ້ອມມອບສຸຂະພາບທີ່ແຂງແຮງໃຫ້ແກ່ຄົນລາວ.
+                    </p>
+                    <div class="grid grid-cols-3 gap-4 border-t border-white/15 pt-6">
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-white">24 ຊມ.</span>
+                            <span class="text-xs text-emerald-200">ຈາກຟາມສູ່ຕະຫຼາດ</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-white">100%</span>
+                            <span class="text-xs text-emerald-200">ນ້ຳນົມໂຄສົດແທ້</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-extrabold text-white">0%</span>
+                            <span class="text-xs text-emerald-200">ສານກັນບູດ</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-white/10 backdrop-blur p-5 rounded-2xl border border-white/10">
+                        <span class="text-2xl mb-2 block">🌿</span>
+                        <h4 class="font-bold text-base mb-1">1. ອາຫານທຳມະຊາດ</h4>
+                        <p class="text-xs text-emerald-100/80">ງົວກິນຫຍ້າສົດ ແລະ ແຫຼ່ງນ້ຳສະອາດບໍລິສຸດ</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur p-5 rounded-2xl border border-white/10">
+                        <span class="text-2xl mb-2 block">🥛</span>
+                        <h4 class="font-bold text-base mb-1">2. ລະບົບລີດປິດສະໜິດ</h4>
+                        <p class="text-xs text-emerald-100/80">ສະອາດ ປອດໄພ ບໍ່ສຳຜັດອາກາດພາຍນອກ</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur p-5 rounded-2xl border border-white/10">
+                        <span class="text-2xl mb-2 block">❄️</span>
+                        <h4 class="font-bold text-base mb-1">3. ພາສເຈີໄຣສ໌</h4>
+                        <p class="text-xs text-emerald-100/80">ຂ້າເຊື້ອດ້ວຍຄວາມຮ້ອນທີ່ເໝາະສົມ ຄົງຄຸນຄ່າ</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur p-5 rounded-2xl border border-white/10">
+                        <span class="text-2xl mb-2 block">🚚</span>
+                        <h4 class="font-bold text-base mb-1">4. ຂົນສົ່ງຄວບຄຸມຄວາມເຢັນ</h4>
+                        <p class="text-xs text-emerald-100/80">ສົ່ງເຖິງມືທ່ານດ້ວຍຄວາມສົດໃໝ່ສະເໝີ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10 text-center text-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-serif text-white text-lg font-bold mb-1">ນົມສົດພູພຽງ (Phouphieng Fresh Dairy)</p>
+            <p class="text-xs text-slate-500">ຕົວຢ່າງການອອກແບບຜະລິດຕະພັນ, ບັນຈຸພັນ ແລະ ລະບົບ E-Commerce ສຳລັບທຸລະກິດນົມງົວສົດ</p>
+        </div>
+    </footer>
+
+    <!-- ໜ້າຕ່າງກະຕ່າສິນຄ້າ (Slide-over Cart Drawer) -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- ພື້ນຫຼັງມືດ -->
+        <div onclick="toggleCart()" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- ແຖບກະຕ່າດ້ານຂວາ -->
+        <div class="absolute inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl flex flex-col justify-between">
+            <!-- ຫົວຂໍ້ກະຕ່າ -->
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <h3 class="font-serif font-bold text-xl text-slate-900">ກະຕ່າສິນຄ້າຂອງທ່ານ</h3>
+                    <span id="drawer-count" class="bg-sky-100 text-sky-700 text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+                </div>
+                <button onclick="toggleCart()" class="p-2 rounded-full hover:bg-slate-100 text-slate-500">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- ລາຍການສິນຄ້າໃນກະຕ່າ -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- ລາຍການຈະຖືກເພີ່ມໂດຍ JS -->
+            </div>
+
+            <!-- ສະຫຼຸບຍອດເງິນ ແລະ ປຸ່ມສັ່ງຊື້ -->
+            <div class="p-6 border-t border-slate-100 bg-slate-50">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-slate-600 font-medium">ລວມທັງໝົດ:</span>
+                    <span id="cart-total" class="text-2xl font-extrabold text-slate-900">0 ກີບ</span>
+                </div>
+                <button onclick="checkoutOrder()" id="checkout-btn" disabled class="w-full py-3.5 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold shadow-md transition">
+                    ຢືນຢັນການສັ່ງຊື້
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ກ່ອງແຈ້ງເຕືອນແບບ Custom (Toast / Modal Message Box) -->
+    <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-700">
+            <span class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold">✓</span>
+            <span id="toast-message" class="text-sm font-medium">ເພີ່ມສິນຄ້າລົງກະຕ່າແລ້ວ!</span>
+        </div>
+    </div>
+
+    <!-- ໂມດອລສະແດງຜົນການສັ່ງຊື້ສຳເລັດ -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-8 text-center shadow-2xl">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-slate-900 mb-2">ສັ່ງຊື້ສຳເລັດແລ້ວ!</h3>
+            <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+                ຂອບໃຈທີ່ອຸດໜູນ <strong>ນົມສົດພູພຽງ</strong>. ພະນັກງານຂອງພວກເຮົາກຳລັງກະກຽມນົມສົດໃໝ່ເພື່ອຈັດສົ່ງໃຫ້ທ່ານ.
+            </p>
+            <button onclick="closeOrderModal()" class="w-full py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+                ຕົກລົງ
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ຂໍ້ມູນລົດຊາດສິນຄ້າ (Flavors Data)
+        const flavors = {
+            original: {
+                id: 'original',
+                name: 'ລົດຈືດ (Original)',
+                shortName: 'ລົດຈືດ',
+                title: 'ນົມສົດພູພຽງ ລົດຈືດ (Original)',
+                desc: 'ນ້ຳນົມງົວສົດແທ້ 100% ບໍ່ປຸງແຕ່ງລົດຊາດ ຫອມມັນເຂັ້ມຂຸ້ນ ອຸດົມໄປດ້ວຍແຄລຊຽມ ແລະ ໂປຣຕີນທຳມະຊາດ ເໝາະສຳລັບທຸກເພດທຸກໄວ.',
+                ingredients: 'ນ້ຳນົມງົວສົດແທ້ 100%',
+                primaryColor: '#0284C7',    // Sky Blue
+                secondaryColor: '#E0F2FE',
+                accentColor: '#0369A1',
+                bgGradient: 'from-sky-50 to-blue-100/70',
+                badgeBg: 'bg-sky-500',
+                icon: '🥛',
+                baseNutrition: { cal: 130, pro: 7, calci: 25, sugar: 9 }
+            },
+            sweet: {
+                id: 'sweet',
+                name: 'ລົດຫວານ (Sweetened)',
+                shortName: 'ລົດຫວານ',
+                title: 'ນົມສົດພູພຽງ ລົດຫວານກົມກ່ອມ',
+                desc: 'ນ້ຳນົມງົວສົດຜະສົມນ້ຳຕານອ້ອຍທຳມະຊາດໃນປະລິມານທີ່ພໍດີ ໃຫ້ລົດຊາດຫວານລະມຸນ ດື່ມງ່າຍ ສົດຊື່ນ ໄດ້ພະລັງງານ.',
+                ingredients: 'ນ້ຳນົມງົວສົດ 96%, ນ້ຳຕານອ້ອຍທຳມະຊາດ 4%',
+                primaryColor: '#059669',    // Emerald Green
+                secondaryColor: '#D1FAE5',
+                accentColor: '#047857',
+                bgGradient: 'from-emerald-50 to-teal-100/70',
+                badgeBg: 'bg-emerald-600',
+                icon: '🌿',
+                baseNutrition: { cal: 150, pro: 6.5, calci: 25, sugar: 15 }
+            },
+            chocolate: {
+                id: 'chocolate',
+                name: 'ຊັອກໂກແລັດ (Chocolate)',
+                shortName: 'ຊັອກໂກແລັດ',
+                title: 'ນົມສົດພູພຽງ ລົດຊັອກໂກແລັດ',
+                desc: 'ຜະສົມຜະສານນ້ຳນົມງົວສົດເຂັ້ມຂຸ້ນກັບໂກໂກ້ແທ້ຄຸນນະພາບສູງ ຫອມກິ່ນຊັອກໂກແລັດແທ້ ແຊບເຂັ້ມຂຸ້ນຖືກໃຈທຸກຄົນ.',
+                ingredients: 'ນ້ຳນົມງົວສົດ 92%, ຜົງໂກໂກ້ແທ້ 3%, ນ້ຳຕານ 5%',
+                primaryColor: '#78350F',    // Rich Cocoa Brown
+                secondaryColor: '#FEF3C7',
+                accentColor: '#451A03',
+                bgGradient: 'from-amber-50 to-orange-100/60',
+                badgeBg: 'bg-amber-800',
+                icon: '🍫',
+                baseNutrition: { cal: 170, pro: 7, calci: 20, sugar: 18 }
+            },
+            strawberry: {
+                id: 'strawberry',
+                name: 'ສະຕໍເບີຣີ (Strawberry)',
+                shortName: 'ສະຕໍເບີຣີ',
+                title: 'ນົມສົດພູພຽງ ລົດສະຕໍເບີຣີ',
+                desc: 'ນ້ຳນົມງົວສົດຜະສົມນ້ຳສະຕໍເບີຣີແທ້ ຫອມຫວານອົມສົ້ມໜ້ອຍໆ ສີຊົມພູອ່ອນຈາກທຳມະຊາດ ສົດຊື່ນທຸກຄັ້ງທີ່ດື່ມ.',
+                ingredients: 'ນ້ຳນົມງົວສົດ 93%, ນ້ຳສະຕໍເບີຣີເຂັ້ມຂຸ້ນ 3%, ນ້ຳຕານ 4%',
+                primaryColor: '#E11D48',    // Berry Pink/Red
+                secondaryColor: '#FFE4E6',
+                accentColor: '#BE123C',
+                bgGradient: 'from-rose-50 to-pink-100/70',
+                badgeBg: 'bg-rose-600',
+                icon: '🍓',
+                baseNutrition: { cal: 155, pro: 6.5, calci: 20, sugar: 16 }
+            }
+        };
+
+        // ຂໍ້ມູນຂະໜາດ ແລະ ຮູບແບບບັນຈຸພັນ (Sizes & Packaging Data)
+        const sizes = {
+            '200ml': {
+                id: '200ml',
+                label: '200 ml',
+                typeLabel: 'ກ່ອງເຈ້ຍພົກພາ',
+                fullType: 'ກ່ອງເຈ້ຍຮັກໂລກ 200ml (Eco Carton)',
+                note: 'ກ່ອງເຈ້ຍຂະໜາດພົກພາ ພ້ອມຫຼອດເຈ້ຍຮັກໂລກ ສະດວກສຳລັບເດັກນ້ອຍ ແລະ ການເດີນທາງ',
+                price: 8000,
+                multiplier: 1
+            },
+            '500ml': {
+                id: '500ml',
+                label: '500 ml',
+                typeLabel: 'ຂວດພາສເຈີໄຣສ໌',
+                fullType: 'ຂວດ PET ໃສ 500ml (Fresh Bottle)',
+                note: 'ຂວດດີໄຊນ໌ຈັບຖະໜັດມື ຝາກຽວປິດສະໜິດ ຮັກສາຄວາມສົດໃໝ່ຂອງນົມພາສເຈີໄຣສ໌ໄດ້ດີຢ້ຽມ',
+                price: 16000,
+                multiplier: 2.5
+            },
+            '1000ml': {
+                id: '1000ml',
+                label: '1000 ml',
+                typeLabel: 'ກ່ອງໃຫຍ່ຄອບຄົວ',
+                fullType: 'ກ່ອງໃຫຍ່ຄອບຄົວ 1000ml (Family Pack)',
+                note: 'ກ່ອງຂະໜາດ 1 ລິດ ພ້ອມຝາເປີດ-ປິດສະດວກ ຄຸ້ມຄ່າສຳລັບທຸກຄົນໃນຄອບຄົວ ຫຼື ໃຊ້ຊົງກາເຟ',
+                price: 28000,
+                multiplier: 5
+            }
+        };
+
+        // ສະຖານະປັດຈຸບັນ (Current State)
+        let currentFlavor = 'original';
+        let currentSize = '200ml';
+        let currentQty = 1;
+        let cart = [];
+
+        // ຟັງຊັນຈັດຮູບແບບຕົວເລກເງິນກີບ
+        function formatLAK(amount) {
+            return amount.toLocaleString('en-US') + ' ກີບ';
+        }
+
+        // ສ້າງຮູບ SVG ບັນຈຸພັນແບບ Dynamic ຕາມລົດຊາດ ແລະ ຂະໜາດ
+        function renderPackagingSVG(flavorObj, sizeObj) {
+            const c1 = flavorObj.primaryColor;
+            const c2 = flavorObj.secondaryColor;
+            const c3 = flavorObj.accentColor;
+
+            if (sizeObj.id === '500ml') {
+                // ຮູບແບບຂວດນົມ 500ml (Bottle SVG)
+                return `
+                <svg width="210" height="310" viewBox="0 0 210 310" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- ຝາຂວດ -->
+                    <rect x="78" y="12" width="54" height="22" rx="6" fill="${c1}"/>
+                    <rect x="75" y="30" width="60" height="6" rx="3" fill="${c3}"/>
+                    <!-- ຄໍຂວດ -->
+                    <path d="M82 36H128L148 95V275C148 288.807 136.807 300 123 300H87C73.1929 300 62 288.807 62 275V95L82 36Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3"/>
+                    <!-- ນ້ຳນົມພາຍໃນຂວດ -->
+                    <path d="M66 105C85 98 125 112 144 105V273C144 284.598 134.598 294 123 294H87C75.402 294 66 284.598 66 273V105Z" fill="${c2}" fill-opacity="0.55"/>
+                    <!-- ສະຫຼາກສິນຄ້າ (Label) -->
+                    <rect x="64" y="130" width="82" height="115" rx="8" fill="${c1}"/>
+                    <path d="M64 165C85 155 125 175 146 165V237C146 241.418 142.418 245 138 245H72C67.5817 245 64 241.418 64 237V165Z" fill="#FFFFFF"/>
+                    <!-- ໂລໂກ້ & ຂໍ້ຄວາມເທິງສະຫຼາກ -->
+                    <circle cx="105" cy="148" r="11" fill="#FFFFFF"/>
+                    <text x="105" y="152" text-anchor="middle" font-size="12">${flavorObj.icon}</text>
+                    <text x="105" y="185" text-anchor="middle" fill="#0F172A" font-family="'Noto Serif Lao', serif" font-weight="bold" font-size="13">ນົມສົດພູພຽງ</text>
+                    <text x="105" y="203" text-anchor="middle" fill="${c1}" font-family="'Noto Sans Lao', sans-serif" font-weight="bold" font-size="11">${flavorObj.shortName}</text>
+                    <rect x="83" y="214" width="44" height="18" rx="9" fill="${c2}"/>
+                    <text x="105" y="226" text-anchor="middle" fill="${c3}" font-family="sans-serif" font-weight="bold" font-size="10">500 ml</text>
+                    <!-- ແສງສະທ້ອນຂວດ -->
+                    <path d="M76 105V270" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.7"/>
+                </svg>`;
+            } else if (sizeObj.id === '1000ml') {
+                // ຮູບແບບກ່ອງໃຫຍ່ 1000ml (1L Family Gable-top Carton SVG)
+                return `
+                <svg width="220" height="315" viewBox="0 0 220 315" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- ຈອມກ່ອງດ້ານເທິງ -->
+                    <path d="M65 25H155L175 68H45L65 25Z" fill="${c2}" stroke="${c1}" stroke-width="2"/>
+                    <rect x="65" y="18" width="90" height="9" rx="4" fill="${c1}"/>
+                    <!-- ຝາເປີດ-ປິດ -->
+                    <ellipse cx="132" cy="45" rx="14" ry="8" fill="#FFFFFF" stroke="${c1}" stroke-width="2.5"/>
+                    <ellipse cx="132" cy="42" rx="12" ry="6" fill="${c1}"/>
+                    <!-- ຕົວກ່ອງດ້ານໜ້າ -->
+                    <rect x="45" y="68" width="110" height="230" rx="6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                    <!-- ດ້ານຂ້າງກ່ອງ (3D Depth) -->
+                    <path d="M155 68L175 68V290L155 298V68Z" fill="${c2}"/>
+                    <!-- ລວດລາຍພູເຂົາ ແລະ ທົ່ງຫຍ້າ -->
+                    <path d="M45 68H155V165C125 145 80 185 45 160V68Z" fill="${c1}"/>
+                    <path d="M45 245C85 230 120 255 155 240V298H45V245Z" fill="#10B981" fill-opacity="0.2"/>
+                    <!-- ວົງມົນໄອຄອນ -->
+                    <circle cx="100" cy="112" r="22" fill="#FFFFFF"/>
+                    <text x="100" y="120" text-anchor="middle" font-size="22">${flavorObj.icon}</text>
+                    <!-- ຊື່ແບຣນ -->
+                    <text x="100" y="192" text-anchor="middle" fill="#0F172A" font-family="'Noto Serif Lao', serif" font-weight="bold" font-size="16">ນົມສົດພູພຽງ</text>
+                    <text x="100" y="213" text-anchor="middle" fill="${c1}" font-family="'Noto Sans Lao', sans-serif" font-weight="bold" font-size="13">${flavorObj.shortName}</text>
+                    <text x="100" y="232" text-anchor="middle" fill="#64748B" font-family="'Noto Sans Lao', sans-serif" font-size="10">ນ້ຳນົມງົວສົດແທ້ 100%</text>
+                    <!-- ປ້າຍບອກປະລິມານ -->
+                    <rect x="70" y="252" width="60" height="24" rx="12" fill="${c1}"/>
+                    <text x="100" y="268" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="bold" font-size="12">1000 ml</text>
+                </svg>`;
+            } else {
+                // ຮູບແບບກ່ອງນ້ອຍ 200ml ພ້ອມຫຼອດດູດ (200ml Carton SVG)
+                return `
+                <svg width="200" height="280" viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- ຫຼອດດູດ (Straw) -->
+                    <path d="M125 65L145 20L162 26" stroke="${c1}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- ຕົວກ່ອງດ້ານໜ້າ -->
+                    <rect x="48" y="65" width="94" height="190" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+                    <!-- ດ້ານຂ້າງກ່ອງ 3D -->
+                    <path d="M142 72L156 80V245L142 253V72Z" fill="${c2}"/>
+                    <!-- ແຖບສີດ້ານເທິງ -->
+                    <path d="M48 75C48 69.4772 52.4772 65 58 65H132C137.523 65 142 69.4772 142 75V145C110 130 80 160 48 142V75Z" fill="${c1}"/>
+                    <!-- ໄອຄອນລົດຊາດ -->
+                    <circle cx="95" cy="105" r="20" fill="#FFFFFF"/>
+                    <text x="95" y="112" text-anchor="middle" font-size="20">${flavorObj.icon}</text>
+                    <!-- ຊື່ແບຣນ -->
+                    <text x="95" y="172" text-anchor="middle" fill="#0F172A" font-family="'Noto Serif Lao', serif" font-weight="bold" font-size="14">ນົມສົດພູພຽງ</text>
+                    <text x="95" y="191" text-anchor="middle" fill="${c1}" font-family="'Noto Sans Lao', sans-serif" font-weight="bold" font-size="12">${flavorObj.shortName}</text>
+                    <!-- ປ້າຍປະລິມານ -->
+                    <rect x="68" y="212" width="54" height="22" rx="11" fill="${c2}"/>
+                    <text x="95" y="227" text-anchor="middle" fill="${c3}" font-family="sans-serif" font-weight="bold" font-size="11">200 ml</text>
+                </svg>`;
+            }
+        }
+
+        // ອັບເດດໜ້າຈໍສະແດງຜົນທັງໝົດ
+        function updateUI() {
+            const flavor = flavors[currentFlavor];
+            const size = sizes[currentSize];
+
+            // 1. ອັບເດດພື້ນຫຼັງ ແລະ ບັນຈຸພັນ
+            const stageBg = document.getElementById('stage-bg');
+            stageBg.className = `lg:col-span-6 p-8 sm:p-12 flex flex-col items-center justify-between relative transition-colors duration-500 bg-gradient-to-br ${flavor.bgGradient} min-h-[520px]`;
+            
+            document.getElementById('badge-packaging-type').textContent = size.fullType;
+            document.getElementById('packaging-note').textContent = size.note;
+            document.getElementById('packaging-svg-wrapper').innerHTML = renderPackagingSVG(flavor, size);
+
+            // 2. ອັບເດດຂໍ້ມູນສິນຄ້າ ແລະ ລາຄາ
+            document.getElementById('product-title').textContent = flavor.title;
+            document.getElementById('product-price').textContent = formatLAK(size.price);
+            document.getElementById('product-desc').textContent = flavor.desc;
+            document.getElementById('ingredients-text').innerHTML = `<strong class="text-slate-700">ສ່ວນປະກອບສຳຄັນ:</strong> ${flavor.ingredients}`;
+
+            // 3. ອັບເດດໂພຊະນາການ (ຄຳນວນຕາມຂະໜາດ)
+            document.getElementById('nutrition-serving').textContent = `ຕໍ່ 1 ໜ່ວຍບໍລິໂພກ (${size.label})`;
+            document.getElementById('nut-cal').textContent = Math.round(flavor.baseNutrition.cal * size.multiplier) + ' kcal';
+            document.getElementById('nut-pro').textContent = (flavor.baseNutrition.pro * size.multiplier).toFixed(1).replace('.0', '') + 'g';
+            document.getElementById('nut-calci').textContent = Math.min(100, Math.round(flavor.baseNutrition.calci * size.multiplier)) + '%';
+            document.getElementById('nut-sugar').textContent = Math.round(flavor.baseNutrition.sugar * size.multiplier) + 'g';
+
+            // 4. ອັບເດດປຸ່ມເລືອກລົດຊາດ
+            const flavorContainer = document.getElementById('flavor-buttons');
+            flavorContainer.innerHTML = Object.values(flavors).map(f => {
+                const isSelected = f.id === currentFlavor;
+                return `
+                <button onclick="selectFlavor('${f.id}')" class="p-3 rounded-2xl border-2 text-left transition flex flex-col items-center justify-center gap-1 ${isSelected ? 'border-sky-600 bg-sky-50/70 shadow-sm' : 'border-slate-200 hover:border-slate-300 bg-white'}">
+                    <span class="text-xl">${f.icon}</span>
+                    <span class="text-xs font-bold ${isSelected ? 'text-sky-900' : 'text-slate-700'}">${f.shortName}</span>
+                </button>`;
+            }).join('');
+
+            // 5. ອັບເດດປຸ່ມເລືອກຂະໜາດ
+            const sizeContainer = document.getElementById('size-buttons');
+            sizeContainer.innerHTML = Object.values(sizes).map(s => {
+                const isSelected = s.id === currentSize;
+                return `
+                <button onclick="selectSize('${s.id}')" class="p-3 rounded-2xl border-2 text-center transition ${isSelected ? 'border-emerald-600 bg-emerald-50/70 shadow-sm' : 'border-slate-200 hover:border-slate-300 bg-white'}">
+                    <span class="block text-sm font-extrabold ${isSelected ? 'text-emerald-900' : 'text-slate-800'}">${s.label}</span>
+                    <span class="block text-[11px] text-slate-500 mt-0.5">${s.typeLabel}</span>
+                </button>`;
+            }).join('');
+        }
+
+        function selectFlavor(id) {
+            currentFlavor = id;
+            updateUI();
+        }
+
+        function selectSize(id) {
+            currentSize = id;
+            updateUI();
+        }
+
+        function changeQty(delta) {
+            currentQty = Math.max(1, currentQty + delta);
+            document.getElementById('qty-display').textContent = currentQty;
+        }
+
+        // ສະແດງ Toast ແຈ້ງເຕືອນ
+        function showToast(msg) {
+            const toast = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2500);
+        }
+
+        // ເພີ່ມສິນຄ້າໃສ່ກະຕ່າ
+        function addToCart() {
+            const flavor = flavors[currentFlavor];
+            const size = sizes[currentSize];
+            const itemKey = `${flavor.id}-${size.id}`;
+
+            const existing = cart.find(item => item.key === itemKey);
+            if (existing) {
+                existing.qty += currentQty;
+            } else {
+                cart.push({
+                    key: itemKey,
+                    name: `${flavor.title}`,
+                    sizeLabel: `${size.label} (${size.typeLabel})`,
+                    price: size.price,
+                    qty: currentQty,
+                    icon: flavor.icon
+                });
+            }
+
+            currentQty = 1;
+            document.getElementById('qty-display').textContent = '1';
+            renderCart();
+            showToast(`ເພີ່ມ "${flavor.shortName} ${size.label}" ລົງກະຕ່າແລ້ວ!`);
+        }
+
+        // ອັບເດດກະຕ່າສິນຄ້າ
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const drawerCount = document.getElementById('drawer-count');
+            const totalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+            drawerCount.textContent = totalItems;
+            totalEl.textContent = formatLAK(totalPrice);
+            checkoutBtn.disabled = cart.length === 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                <div class="text-center py-16 text-slate-400">
+                    <span class="text-4xl block mb-3">🛒</span>
+                    <p class="text-sm font-medium">ຍັງບໍ່ມີສິນຄ້າໃນກະຕ່າເທື່ອ</p>
+                    <p class="text-xs mt-1">ເລືອກລົດຊາດນົມສົດທີ່ທ່ານມັກໄດ້ເລີຍ!</p>
+                </div>`;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-white flex items-center justify-center text-xl shadow-sm">
+                            ${item.icon}
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-800">${item.name}</h4>
+                            <p class="text-xs text-slate-500">${item.sizeLabel}</p>
+                            <p class="text-xs font-bold text-sky-600 mt-0.5">${formatLAK(item.price * item.qty)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-full px-1.5 py-0.5">
+                        <button onclick="updateCartItem(${idx}, -1)" class="w-6 h-6 rounded-full hover:bg-slate-100 text-xs font-bold text-slate-600">-</button>
+                        <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                        <button onclick="updateCartItem(${idx}, 1)" class="w-6 h-6 rounded-full hover:bg-slate-100 text-xs font-bold text-slate-600">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateCartItem(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            renderCart();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function checkoutOrder() {
+            toggleCart();
+            cart = [];
+            renderCart();
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ເລີ່ມຕົ້ນເຮັດວຽກເມື່ອໂຫຼດໜ້າເວັບ
+        window.onload = function() {
+            updateUI();
+            renderCart();
+        };
+    </script>
+</body>
+</html>
